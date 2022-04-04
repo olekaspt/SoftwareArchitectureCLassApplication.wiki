@@ -45,7 +45,7 @@ There are three main parts this:
 
 This will generate a journal file with an extension of .txt file, so we will not introduce compile errors into the building of the solution. As not all parameter types will journal correctly as they are not all implemented.  This is in fact a classroom excercise for my class, so the solution will need to be provided by you.
 
-The journaled file (and edited cpp file) can be found in JournaledCPPFileProject project.  This is setup to be built as stand-alone executable to excercise the Automation API.  With the idea the student\user can journal a workflow, generate the journal, and then copy the contents into a SampleJournal.cpp, build it, and then run the same workflow as a executable.
+The journaled file (and edited cpp file) can be found in JournaledCPPFileProject project.  This is setup to be built as stand-alone executable to excercise the Automation API.  With the idea the student\user can journal a workflow, generate the journal, and then copy the contents into a SampleJournal.cpp, build it, and then run the same workflow as a executable.  Please note, out of the box (OOB) the call to MakeWidgetFeature will not have any parameters as that is the excercise for the students to complete.  
 
 
 		#include <iostream>
