@@ -137,6 +137,9 @@ The call is setup by calling JournalStartCall, which requires the Method name an
 
 The JournalStartCall call takes in a GuidObject pointer or Enum representing a canned context.  For example the Session object, we don't need to do look up on that, as we expect the Automation user to only be allowed to ever get one (singleton).  And then we call our helper functions to help journal our parameters.  And then the JournalEndCall will process the data accumulated and flush that out the journal file.
 
+![](https://github.com/olekaspt/SoftwareArchitectureCLassApplication/blob/main/documentation_markdown/SeqDiagramJournaling.png)
+
+The above Sequence diagram (well psuedo sequence diagram) gives an idea of flow calls to journal out correctly.  
 
 ## Future Work
 * The Journaling layer is not very stable in regards to application errors.  If an exception is thrown while we are journaling, we will be in unpredictable state.  As JournalEndCall may not have happened yet.
