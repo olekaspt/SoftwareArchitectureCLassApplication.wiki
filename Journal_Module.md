@@ -33,5 +33,6 @@ To see this concept in action, you will want to first start off with file UI.cpp
 
 	//End Journaling
 	EndJournaling();
-}`
+}
+`
 
