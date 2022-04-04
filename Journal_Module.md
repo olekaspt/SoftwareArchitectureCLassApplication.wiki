@@ -39,9 +39,9 @@ This method (a snapshot of what taken so this may have changed with further addi
 
 
 There are three main parts this:
-*The first part is the setup and starting journaling.  
-*The application code calling into functionality that will be journaled,
-*The end of the journal call.
+* The first part is the setup and starting journaling.  
+* The application code calling into functionality that will be journaled,
+* The end of the journal call.
 
 This will generate a journal file with an extension of .txt file, so we will not introduce compile errors into the building of the solution. As not all parameter types will journal correctly as they are not all implemented.  This is in fact a classroom excercise for my class, so the solution will need to be provided by you.
 
@@ -61,6 +61,21 @@ The journaled file (and edited cpp file) can be found in JournaledCPPFileProject
 		    Part1->Save();
 		    AutomationAPI::Part * Part2 = mySession->OpenPart("C:\\Users\\polek\\source\\repos\\AutomationAPI_pt2\\SampleVersionUp.prt");
 		    Part2->Save();
+		}
+
+The Automation API will be discussed in more detail [[Automation API|Automation_API_Module]].  But suffice it to say for this module, the Automation API and UI API both will call into the same layer.
+
+		Application::PartFile* MakePartUI(std::string s)
+		{
+			std::cout << "MakePartUI was called with args " << s << std::endl;
+			return Journaling_Session_MakePart(s);
+		}
+
+		AutomationAPI::Part* AutomationAPI::Session::MakePart(std::string partFilePath)
+		{
+			Application::PartFile * partFile =  Journaling_Session_MakePart(partFilePath);
+			int guid = partFile->GetGuid();
+			return AutomationAPI::Part::CreatePart(guid);
 		}
 
 
