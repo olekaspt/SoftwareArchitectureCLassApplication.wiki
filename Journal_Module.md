@@ -12,7 +12,7 @@ Our second goal this module provides for us, is that what interactions the User 
 
 To see this concept in action, you will want to first start off with file UI.cpp.  Int the method UI::StartGUILoop, you will want to define the workflow to run to be the one that goes into PerformSampleJournalingPartsOps.
 
-'
+
 	void UI::PerformSampleJournalingPartsOps()
 	{
 		// This is just mimic'ing a simple CAD workflow.
@@ -35,5 +35,5 @@ To see this concept in action, you will want to first start off with file UI.cpp
 		//End Journaling
 		EndJournaling();
     	}
-`
+
 
