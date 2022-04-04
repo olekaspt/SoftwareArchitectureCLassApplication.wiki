@@ -141,7 +141,15 @@ The JournalStartCall call takes in a GuidObject pointer or Enum representing a c
 
 The above Sequence diagram (well psuedo sequence diagram) gives an idea of flow calls to journal out correctly.  
 
-## Future Work
+Journaling basic types (ints, doubles, booleans) is pretty straightforward and can be best seen by placing breakpoints and stepping over the code in the JournalCallParamX classes.
+
+However, what is not as obvious is how we journal class objects.  Specifically, when we are making a call on a object (for example Part::Save) or when we want to pass in a class as an argument.  This will be discussed in the following section.
+
+## The Object out of Thin Air Problem
+
+NIY
+
+# Future Work
 * The Journaling layer is not very stable in regards to application errors.  If an exception is thrown while we are journaling, we will be in unpredictable state.  As JournalEndCall may not have happened yet.
 * More work would need to be done to make the journaling in other languages realized.  Hooks were left to lead for future work (or project) ideas for students.
 * Journaling of output paramters
