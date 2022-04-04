@@ -10,5 +10,28 @@ Our second goal this module provides for us, is that what interactions the User 
 
 ![](https://github.com/olekaspt/SoftwareArchitectureCLassApplication/blob/main/documentation_markdown/JournalLibraryStructure.png)
 
+To see this concept in action, you will want to first start off with file UI.cpp.  Int the method UI::StartGUILoop, you will want to define the workflow to run to be the one that goes into PerformSampleJournalingPartsOps.
 
+`void UI::PerformSampleJournalingPartsOps()
+{
+	// This is just mimic'ing a simple CAD workflow.
+	// We are going to pretend the user makes  part, makes a widget feature, saves the part,
+	// and then exits.  And this will stop the GUI loop and lead to exit on main
+
+	//Setup Journaling File
+	SetJournalingLangauge(JournalingLanguage::CPP);
+	StartJournaling(BasePath() +"\\JournaledCPPFileProject\\SampleJournal.txt");
+
+
+	Application::PartFile* partFile = MakePartUI("d:\\workdir\\someDir\\SomeName.part");
+	AddWidgetFeatureToPartUI(partFile, true, 10);
+	SavePartUI(partFile);
+
+	Application::PartFile* partFile2 = OpenPartUI(BasePath() + "\\SampleVersionUp.prt");
+
+	SavePartUI(partFile2);
+
+	//End Journaling
+	EndJournaling();
+}`
 
