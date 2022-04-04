@@ -117,3 +117,29 @@ It is first worth looking a sample Journaling function call. The naming syntax i
 		}
 
 
+		void Journaling_Part_Save(Application::PartFile* partFile)
+		{
+			//If Journaling write the thing things
+			if (IsJournaling())
+			{
+				JournalStartCall("Save", partFile);
+			}
+			partFile->SavePart();
+			if (IsJournaling())
+			{
+				JournalEndCall();
+			}
+		}
+
+The first thing to note, is if IsJournaling returns false, we just directly call the Application layers API to create the part.  It is only when IsJournaling is true do we setup the call to be journaled.  
+
+The call is setup by calling JournalStartCall, which requires the Method name and the underlying application object we will be working with.  And the we will journal in the parameters.  We make the application call, and then we would journal the output and return paramters.
+
+
+
+
+## Future Work
+* The Journaling layer is not very stable in regards to application errors.  If an exception is thrown while we are journaling, we will be in unpredictable state.  As JournalEndCall may not have happened yet.
+* More work would need to be done to make the journaling in other languages realized.  Hooks were left to lead for future work (or project) ideas for students.
+* Journaling of output paramters
+* Journaling of Arrays\vectors
