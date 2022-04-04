@@ -6,7 +6,7 @@ Two examples to bring to mind:
 
 Both of these pieces of software have ways for the customer to quickly generate an automation program that can be used by the customer in their automation workflows.  So that is one of our goals.
 
-Our second goal this module provides for us, is that what interactions the User runs interactively also executes the same workflow using the Automation API.
+Our second goal this module provides for us, is that what interactions the User runs interactively also executes the same workflow using the Automation API. That is in looking at the picture below, the calls that Automation API calls into the Journaling layer, is the same calls the UI code calls into the Journaling layer.  And ultimately both code pathways call the same Application code.  This avoids code duplication (and eventual drift) of having the UI code pathway and the Automation API call different methodology.
 
 ![](https://github.com/olekaspt/SoftwareArchitectureCLassApplication/blob/main/documentation_markdown/JournalLibraryStructure.png)
 
