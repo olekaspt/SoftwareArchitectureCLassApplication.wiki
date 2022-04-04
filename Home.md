@@ -8,5 +8,5 @@ NOTE: Some parts of this code were just prototyping how such a system would work
 
 So with that in mind, I am going to list out the list of topics in this repo and then dive into them deeper.
 
-
+[[Journal Module|Journal_Module]]
 
