@@ -79,10 +79,41 @@ The Automation API will be discussed in more detail [[Automation API|Automation_
 		}
 
 
-## Start Journaling
+## Start and Stop Journaling
+This consists of API following method that are externally available.
+* extern JOURNALING_API void SetJournalingLangauge(JournalingLanguage jnlLang);
+* extern JOURNALING_API JournalingLanguage GetJournalingLangauge();
+* extern JOURNALING_API void StartJournaling(std::string jnlFile);
+* extern JOURNALING_API void EndJournaling();
+* extern JOURNALING_API bool IsJournaling();
+
+These allow APIs outside of Journaling module to determine when to start journaling, what language to journal in, when to stop journaling, and then some query methods if we are journaling and what language.
+
+This layer allows interaction with the class that is controls the writing to journal file, which is the JournalFile class.  This is the class that is responsible for writing to the Journal files, and specifically the calls for each method call to be journaled.
 
 ## Journaling Calls
 
-## End Journaling
+It is first worth looking a sample Journaling function call. The naming syntax is Journaling_<Automation API Class method is being called on>_<Automation APIMethod Name>.  Below we can see we are going to journal a call for Session::MakePart.
+
+		Application::PartFile* Journaling_Session_MakePart(std::string partFilePath)
+		{
+			//If Journaling write the thing things
+			if (IsJournaling())
+			{
+				JournalStartCall("MakePart", CannedGlobals::SESSION);
+				JournalStringInParam(partFilePath, "partFilePath");
+			}
+			Application::PartFile* retVal = nullptr;
+			retVal = Application::PartFile::CreatePartFile(partFilePath);
+
+			if (IsJournaling())
+			{
+				JournalReturnClass(retVal, "AutomationAPI::Part", "Part");
+				JournalEndCall();
+			}
+
+			return retVal;
+
+		}
 
 
