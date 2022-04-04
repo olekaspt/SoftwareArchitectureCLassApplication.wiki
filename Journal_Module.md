@@ -135,7 +135,7 @@ The first thing to note, is if IsJournaling returns false, we just directly call
 
 The call is setup by calling JournalStartCall, which requires the Method name and the underlying application object we will be working with.  And the we will journal in the parameters.  We make the application call, and then we would journal the output and return paramters.
 
-
+The JournalStartCall call takes in a GuidObject pointer or Enum representing a canned context.  For example the Session object, we don't need to do look up on that, as we expect the Automation user to only be allowed to ever get one (singleton).  And then we call our helper functions to help journal our parameters.  And then the JournalEndCall will process the data accumulated and flush that out the journal file.
 
 
 ## Future Work
@@ -143,3 +143,4 @@ The call is setup by calling JournalStartCall, which requires the Method name an
 * More work would need to be done to make the journaling in other languages realized.  Hooks were left to lead for future work (or project) ideas for students.
 * Journaling of output paramters
 * Journaling of Arrays\vectors
+* Introduction of more CannedContext concepts such as ActiveWorkPart
