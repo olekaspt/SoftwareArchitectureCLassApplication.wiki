@@ -1,9 +1,11 @@
+# Journal Module
 The Journal Module provides a service that addresses the need of how can we record Macros\Journals of a workflow in our application, that will generate a file that can be used to run the same scenario.
 
 Two examples to bring to mind:
 * The ability to generate a Macro in Microsoft Office [Creating a Macro in Excel](https://support.microsoft.com/en-us/office/quick-start-create-a-macro-741130ca-080d-49f5-9471-1e5fb3d581a8)
 * The ability to create a journal file in NX [Create a Journal File in NX](https://blogs.sw.siemens.com/nx-manufacturing/learn-to-use-journal-files-in-nx/)
 
+## Goal of Module
 Both of these pieces of software have ways for the customer to quickly generate an automation program that can be used by the customer in their automation workflows.  So that is one of our goals.
 
 Our second goal this module provides for us, is that what interactions the User runs interactively also executes the same workflow using the Automation API. That is in looking at the picture below, the calls that Automation API calls into the Journaling layer, is the same calls the UI code calls into the Journaling layer.  And ultimately both code pathways call the same Application code.  This avoids code duplication (and eventual drift) of having the UI code pathway and the Automation API call different methodology.
@@ -34,6 +36,34 @@ This method (a snapshot of what taken so this may have changed with further addi
 
 		//End Journaling
 		EndJournaling();
+
+
+There are three main parts this:
+*The first part is the setup and starting journaling.  
+*The application code calling into functionality that will be journaled,
+*The end of the journal call.
+
+This will generate a journal file with an extension of .txt file, so we will not introduce compile errors into the building of the solution. As not all parameter types will journal correctly as they are not all implemented.  This is in fact a classroom excercise for my class, so the solution will need to be provided by you.
+
+The journaled file (and edited cpp file) can be found in JournaledCPPFileProject project.  This is setup to be built as stand-alone executable to excercise the Automation API.  With the idea the student\user can journal a workflow, generate the journal, and then copy the contents into a SampleJournal.cpp, build it, and then run the same workflow as a executable.
+
+
+		#include <iostream>
+		#include "..\AutomationBinding\AutomationAPI_Session.h"
+		#include "..\AutomationBinding\AutomationAPI_Part.h"
+
+		int main()
+		{
+		    std::cout << "Hello World!\n";
+		    AutomationAPI::Session* mySession = AutomationAPI::Session::GetSession();
+		    AutomationAPI::Part * Part1 = mySession->MakePart("d:\\workdir\\someDir\\SomeName.part");
+		    Part1->MakeWidgetFeature(true,10);
+		    Part1->Save();
+		    AutomationAPI::Part * Part2 = mySession->OpenPart("C:\\Users\\polek\\source\\repos\\AutomationAPI_pt2\\SampleVersionUp.prt");
+		    Part2->Save();
+		}
+
+
 
 
 
